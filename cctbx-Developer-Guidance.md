@@ -15,8 +15,8 @@ Developers are encouraged to check first with other cctbx developers and review 
     a. Add new context independent functions into appropriate modules, not into
 specialized code. Example: a place for the function that calculates distance between two points is scitbx; however, it may be very tempting to inline this function into a specialized code as needed thus creating code duplication.
 
-    b. Use constants from a central place. Example: use math.pi instead of defining
-pi=3.14 every time it is needed. Note: there are plenty of other constants available, such as scitbx::constants::two_pi_sq; add more as needed. (Make sure not to use an OS-dependent constant)
+    b. Use constants from a central place. Example: use `math.pi` instead of defining
+`pi = 3.14` every time it is needed. Note: there are plenty of other constants available, such as `scitbx::constants::two_pi_sq`; add more as needed. (Make sure not to use an OS-dependent constant)
 
 4. Use an appropriate coding style for cctbx
 
@@ -27,9 +27,9 @@ Note however that where cctbx deviates from PEP8, follow cctbx (for example usin
 
     c. Printing output
 
-        * Use “print >> log, bla” and not “print bla” .
+        * Use `print >> log, bla` and not `print bla` .
 
-        * Use “show” function to print a summary or result of code execution instead of in-lining print statements directly into the code.
+        * Use `show` function to print a summary or result of code execution instead of in-lining print statements directly into the code.
 
         * Avoid unconditional printing.
 
@@ -59,17 +59,17 @@ Note however that where cctbx deviates from PEP8, follow cctbx (for example usin
 
 5. Run find clutter before commits
 
-    a. libtbx.find_clutter primarily checks for a few common errors:
+    a. `libtbx.find_clutter` primarily checks for a few common errors:
 
-        i. No ‘from __future__ import division’. Use libtbx.add_from_future_import_division to fix. Important: always use the // operator to indicate integer division; the / operator is exclusively for floating point division.
+        i. No `from __future__ import division`. Use `libtbx.add_from_future_import_division` to fix. Important: always use the `//` operator to indicate integer division; the `/` operator is exclusively for floating point division.
 
-        ii. Tabs or trailing whitespace: use libtbx.clean_clutter to fix.
+        ii. Tabs or trailing whitespace: use `libtbx.clean_clutter` to fix.
 
-        iii. Unused imports: use libtbx.find_unused_imports_crude to find them and remove them.
+        iii. Unused imports: use `libtbx.find_unused_imports_crude` to find them and remove them.
 
-        iv. The use of bare except statements is prohibited, since it causes the try...except to catch KeyboardInterrupt. At a minimum use ‘except Exception’.
+        iv. The use of bare except statements is prohibited, since it causes the `try...except` to catch `KeyboardInterrupt`. At a minimum use `except Exception`.
 
-    b. Before submitting your code, be sure to test it again after fixing problems by running find_clutter.
+    b. Before submitting your code, be sure to test it again after fixing problems by running `libtbx.find_clutter`.
 
 6. Note that some IDEs have Code inspection tools and Style formatting tools, that can help maintain the style and avoid other code pitfalls (for example: pycharm)
 
@@ -93,15 +93,15 @@ Note however that where cctbx deviates from PEP8, follow cctbx (for example usin
 
 10. Python do’s and don’ts:
 
-    a. Prefer xrange() and xreadlines() to range() and readlines() for performance reasons; especially for large lists & arrays.
+    a. Prefer `xrange()` and `xreadlines()` to `range()` and `readlines()` for performance reasons; especially for large lists & arrays.
 
     b. Use inheritance to specialize classes whenever possible to avoid the duplication of code.
 
     c. Put most imports inside the method whenever possible, thus avoiding imports within the global space of a module. Nested imports create huge runtime overhead, particularly as the code base has grown so large over time.
 
-    d. Never use import *, thus it should always be clear within a module where a name comes from, i.e., from math import sin, cos, pi. The only exception is within the __init__.py module of a package, where it is permissible to import all items from a C++ extension module.
+    d. Never use `import *`, thus it should always be clear within a module where a name comes from, i.e., `from math import sin, cos, pi`. The only exception is within the `__init__.py` module of a package, where it is permissible to import all items from a C++ extension module.
 
-    e. Never use isinstance(): a method should not be forced to inquire what type an argument is in order to know how to perform. Instead, the method is entitled to expect arguments to conform to an interface specification; for example if the method prints an object, it should be expected (or documented) that the object should have a __str__() method. More details of this discussion may be found at http://www.canonical.org/~kragen/isinstance
+    e. Never use `isinstance()`: a method should not be forced to inquire what type an argument is in order to know how to perform. Instead, the method is entitled to expect arguments to conform to an interface specification; for example if the method prints an object, it should be expected (or documented) that the object should have a `__str__()` method. More details of this discussion may be found at http://www.canonical.org/~kragen/isinstance
 
 11. Tests (see more below)
 
@@ -118,25 +118,25 @@ The cctbx tests are to ensure the code base is always functional. Tests preserve
 1. Place:
     a. Each module has a directory called regression. This is the place for all tests.
 
-    b. Each module has a file called run_tests.py that runs all tests listed in it (that includes all tests in that module).
+    b. Each module has a file called `run_tests.py` that runs all tests listed in it (that includes all tests in that module).
 
     c. Historically, many test files were added next to the actual implementation (in the same directory). Those should eventually be moved to the regression directory.
 
 2. Name:
 
-    a. The general name template for a test file is tst_xxx.py, where "xxx" may be the name of functionality or file being tested. Example: tst_miller.py.
+    a. The general name template for a test file is `tst_xxx.py`, where "xxx" may be the name of functionality or file being tested. Example: `tst_miller.py`.
 
-3. Run time (per each tst_xxx.py):
+3. Run time (per each `tst_xxx.py`):
 
     a. The faster, the better. Generally execution time should be well under 30 seconds, in exceptional cases 60 seconds should be the absolute max.
 
 4. Adding a test involves three steps:
 
-    a. Create a file tst_xxx.py
+    a. Create a file `tst_xxx.py`
 
-    b. Place it into the module/regression directory
+    b. Place it into the `module/regression` directory
 
-    c. Edit module/run_tests.py file (otherwise the test will not be run).
+    c. Edit `module/run_tests.py` file (otherwise the test will not be run).
 
 5. Miscellaneous:
 
@@ -144,7 +144,7 @@ The cctbx tests are to ensure the code base is always functional. Tests preserve
 
     b. Ideally, a test code ("exercise" in the example on the right) should not exceed a page in length so it can be quickly read through and understood (and, if it fails, be fixed by anyone). One file may contain several tests. A brief doc string should state the test objective, means and expected result. If a test fails the failure should be clear by showing the full traceback (no swallowing tracebacks with printing "TEST FAILED").
 
-    c. Use tools from libtbx.test_utils as much as possible. Add more as needed. Example: use approx_equal to assert the expected result.
+    c. Use tools from `libtbx.test_utils` as much as possible. Add more as needed. Example: use `approx_equal` to assert the expected result.
 
     d. Inputs that can be generated at run time should be used as much as possible (as opposed to storing input files with models and data). Examples:
 
@@ -152,7 +152,7 @@ The cctbx tests are to ensure the code base is always functional. Tests preserve
 
         ii. Diffraction data can be calculated from an atomic model.
 
-    e. If an auxiliary functionality is identified that is repeatedly used across multiple tests and is deemed to be useful for future tests, it may be abstracted and placed in specialized locations such as cctbx/development. An example of such functionality is cctbx/development/random_structure.py that generates a random atomic model.
+    e. If an auxiliary functionality is identified that is repeatedly used across multiple tests and is deemed to be useful for future tests, it may be abstracted and placed in specialized locations such as `cctbx/development`. An example of such functionality is `cctbx/development/random_structure.py` that generates a random atomic model.
 
     f. It is best to keep the structure and style of tests as similar as possible, so that anyone (and not only the test author) can fix a broken test if necessary. Remember, fixing broken tests is not a pleasant exercise and often is time consuming. Therefore, any test design that can make this task easier is greatly appreciated; one is keeping tests similar in structure and style.
 
@@ -161,7 +161,7 @@ The cctbx tests are to ensure the code base is always functional. Tests preserve
     h. Broken tests stop others from committing their code. Therefore fixing a failed test is
 the highest priority.
 
-        i. Avoid using libtbx.easy_run.fully_buffered because it hides the output and the traceback. Use libtbx.easy_run.call instead. Print the command that is about to run to standard output.
+        i. Avoid using `libtbx.easy_run.fully_buffered` because it hides the output and the traceback. Use `libtbx.easy_run.call` instead. Print the command that is about to run to standard output.
 
 ```    from __future__ import division from libtbx.utils import format_cpu_times from libtbx.test_utils import approx_equal
     def exercise():
@@ -176,4 +176,4 @@ the highest priority.
 
     j. Output actual values in a failed assert statement:
 
-        ```assert a>b, "%f > %f assertion failed" % (a,b)```
+        `assert a>b, "%f > %f assertion failed" % (a,b)`
