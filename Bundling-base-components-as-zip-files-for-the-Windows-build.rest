@@ -8,7 +8,7 @@ Introduction
 ============
 
 This document details how to create zip file bundles of python and the HDF5 library used
-for the bootstrap build on Windows of CCTBX as  `described here <How-to-build-CCTBX-on-Windows.html>`__ and 
+for the bootstrap build on Windows of CCTBX as  `described here <How-to-build-CCTBX-on-Windows>`__ and 
 other software relying on CCTBX such as Phenix or Dials.  
 Unless you want to replace the Python or HDF5 bundle described here with your own versions you do not 
 need to read this document. The bootstrap build will just download existing bundles from cci.lbl.gov.
