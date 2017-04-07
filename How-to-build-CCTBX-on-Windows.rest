@@ -406,7 +406,7 @@ will download from
 `http://cci.lbl.gov/cctbx_dependencies <http://cci.lbl.gov/cctbx_dependencies>`__ during the
 first stages of the build. The Python bundle has had all the necessary 3rd party modules 
 added to it for running CCTBX on Windows.
-`Click here <Base components for Windows build>`__ for details on how these bundles were created
+`Click here <Base-components-for-Windows-build>`__ for details on how these bundles were created
 or on how to update this Python bundle with additional modules.
 
 
