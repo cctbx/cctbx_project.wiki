@@ -294,7 +294,7 @@ This section is relevant only if you plan to do automated builds using BuildBot.
 Assuming the PC runs as a Buildbot slave builds are automated from the Buildbot master
 machine. Required private keys should be loaded in a **logon.cmd** script with ssh-agent and 
 command prompts must set the compiler environment variables through an **ntshell.cmd** script
-as `detailed above <CCTBXBuild.html#automatically-run-script-for-every-command-prompt>`__.
+as `detailed above <#automatically-run-script-for-every-command-prompt>`__.
 
 
 Issue defining environment variables for the compiler
@@ -302,7 +302,7 @@ Issue defining environment variables for the compiler
 
 If doing an automated build with Buildbot
 all the necessary prerequisites must be accessible from the %PATH% environment from a command prompt.
-It is tempting to add the full path of one of the `vcvarsXX.bat scripts <CCTBXBuild.html#Visual-c-9-0>`__  to
+It is tempting to add the full path of one of the `vcvarsXX.bat scripts <#visual-c-9-0>`__  to
 **ntshell.cmd**. However, due to a bug in those files this may lead all command prompts to hang in
 an infinite loop.
 A workaround is to copy vcvars32.bat and vcvars64.bat to the %HOMEDRIVE%%HOMEPATH% folder and
