@@ -128,7 +128,7 @@ Below is a cmd script for manually building CCTBX with bootstrap.py. It first do
 components, HDF5 and Python, installs them, then downloads sources
 from external repositories, compiles them, runs tests and finally creates a zipped up bundle
 of the sources and the compiled CCTBX files. It is assumed the script is started with command 
-line arguments specifying platform and ooptionally a version label.
+line arguments specifying platform and optionally a version label.
 
 **CCTBXBuild.cmd**
 
