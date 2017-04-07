@@ -1,5 +1,5 @@
 =====================================================================
-Bundling base components as zip files for the Windows build
+Bundling base components as zip files 
 =====================================================================
 
 .. contents::
