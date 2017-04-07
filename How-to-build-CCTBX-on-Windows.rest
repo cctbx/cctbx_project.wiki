@@ -117,7 +117,7 @@ If you want to build CCTBX from an existing installation on Windows located say 
 from remote repositories follow these steps:
 
   1. Open a command prompt and go to ``C:\users\Mike\CCTBX\cctbx-installer-dev-983\build``.
-  #. Run one of the ``vcvarsXX.bat`` scripts `depending on the platform <CCTBXBuild.html#Visual-c-9-0>`__ .
+  #. Run one of the ``vcvarsXX.bat`` scripts `depending on the platform <#Visual-c-9-0>`__ .
   #. Run ``setpaths.bat``
   #. Run libtbx.scons -j <nproc>.
 
