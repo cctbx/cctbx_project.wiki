@@ -389,7 +389,8 @@ LibTiff library
 
 Libtiff from http://www.simplesystems.org/libtiff/ needs to be build and zipped up. Get the 
 ``tiff-4.0.6.zip`` from the download site and unpack it. Assuming the compiler environment has been 
-set with ``C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\vcvarsXX.bat`` the library 
+set with ``C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\vcvarsXX.bat`` where 
+``XX`` is either 32 or 64. The library 
 can be compiled with the command ``nmake /f makefile.vc``. The source directory 
 ``tiff-4.0.6\libtiff`` will then be populated with object and lib files. Only the files with the 
 extension ``.h, .lib, .dll`` are needed. Copy these over to an empty directory named libtiff.
