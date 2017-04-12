@@ -1,5 +1,5 @@
 =====================================================================
-Bundling base components as zip files 
+Bundling base components as zip files for the Windows build
 =====================================================================
 
 .. contents::
@@ -7,13 +7,15 @@ Bundling base components as zip files
 Introduction
 ============
 
-This document details how to create zip file bundles of python and the HDF5 library used
-for the bootstrap build on Windows of CCTBX as  `described here <How-to-build-CCTBX-on-Windows>`__ and 
-other software relying on CCTBX such as Phenix or Dials.  
-Unless you want to replace the Python or HDF5 bundle described here with your own versions you do not 
-need to read this document. The bootstrap build will just download existing bundles from cci.lbl.gov.
+This document details how to create zip file bundles of python, the HDF5 and the LibTiff
+libraries used
+for the bootstrap build on Windows of CCTBX as  `described here <CCTBXBuild.html>`__ and 
+other software relying on CCTBX such as Phenix or Dials. Unless you want to replace the 
+Python, the HDF5 or the LibTiff bundle described here with your own versions you do not 
+need to read this document. The bootstrap build will just download existing bundles 
+from cci.lbl.gov.
 
-The two base components are bundled as zip files to be downloaded when building for Windows. 
+The base components are bundled as zip files to be downloaded when building for Windows. 
 This is possible because binary compatibility of executables 
 with Windows has been retained over successive 
 versions of Windows apart from the distinction between the 32 and 64 bit platforms.
@@ -21,8 +23,8 @@ Therefore these base components are necessary to build one time only. Zipped up 
 builds are then stored on
 http://cci.lbl.gov/cctbx_dependencies from where ``bootstrap.py`` will download them
 during the ``base`` stage of the build. This happens around 
-lines 136 - 165 in ``cctbx_project\libtbx\auto_build\install_base_packages.py``, as of
-07 April 2017, git SHA-1: 6c494c2... 
+lines 136 - 171 in ``cctbx_project\libtbx\auto_build\install_base_packages.py``, as of
+12 April 2017, git SHA-1: 03e6a64c... 
 The bootstrap build will uncompress the python bundle into ``base\bin\python`` and the HDF5 bundle 
 into ``base\HDF5-1.8.16`` relative to where the bootstrap build is
 done. Unlike the directory structure on Unix the respective library and 
@@ -38,7 +40,7 @@ numpy, biopython, wxPython, etc. Version 2.7.9 is the minimum version that provi
 "pip install" which makes it much easier to enhance python with 3rd party modules from
 https://pypi.python.org.
 
-Creating the python bundle
+Creating the Python bundle
 ---------------------------
 
 The first step is to download and install python2.7.9 (or higher) to your PC. Unfortunately
@@ -64,8 +66,8 @@ Next we need to install wxPython package for the GUI. This is available as a bin
 from http://www.wxpython.org. Get version 3.0.2 and install it into your python 
 installation. It should default to live in ``<your python folder>\\Lib\\site-packages``.
 
-The list of additional 3rd party python modules and their versions necessary for
-the python for Windows distributed with Phenix is:
+The list of additional 3rd party Python modules and their versions necessary for
+the Python for Windows distributed with CCTBX is:
 
 ::
 
@@ -92,7 +94,7 @@ the python for Windows distributed with Phenix is:
   six==1.9.0
   jinja2==2.8
 
-These can be added to your python installation as follows: In a command prompt change 
+These can be added to your Python installation as follows: In a command prompt change 
 directory to the toplevel directory of your python installation and type:
 
 ::
@@ -109,8 +111,8 @@ Now your customised python is ready to be bundled into a zip file. Open Windows 
 locate the folder above your python, right-click on your python folder and select 
 "Send to Compressed (zipped) Folder". This will create a zip file named python.zip 
 which contains everything in your customised python. Depending on the platform you are 
-targetting rename this file to python2.7.9_x86_64_plus_relocatable.zip or  
-python2.7.9_x86_32_plus_relocatable.zip. If you want to use make this zip bundle available
+targetting rename this file to ``python2.7.12_x86_64_plus_relocatable.zip`` or  
+``python2.7.12_x86_32_plus_relocatable.zip``. If you want to use make this zip bundle available
 to others then upload it to http://cci.lbl.gov/cctbx_dependencies . When a boostrap build is
 started ``bootstrap.py`` will download it during the ``base`` stage and uncompress it in the 
 base subdirectory of your build location. 
@@ -351,20 +353,15 @@ Doing the actual build
 ------------------------
 
 The configuration is now good to build. Open a command prompt and change directory to 
-the CMake-hdf5-1.8.16 folder with the amended build script files. Initialise the compilers
-environment variables by running
+the CMake-hdf5-1.8.16 folder with the amended build script files. 
+If according to your platform ``XX`` is either 32 or 64 initialise the compilers
+environment variables by running:
 
 ::
 
-  C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\vcvars32.bat
+  C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\vcvarsXX.bat
 
-or
-
-::
-
-  C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\vcvars64.bat
-
-according to the platform you are targetting. CMake installed earlier 
+CMake installed earlier 
 may not be in the executable path in which case you can add it temporarily to your 
 command prompt by entering:
 
@@ -376,13 +373,14 @@ Then run the build script by entering:
 
 ::
 
-  build-VS2008-32.bat
+  build-VS2008-XX.bat
 
 This should build the library, bundle it into a compressed zip file located in
-CMake-hdf5-1.8.16\\build and named HDF5-1.8.16-win32.zip or HDF5-1.8.16-win64.zip depending 
-on the platform. As with the python bundles these files should be uploaded to 
+``CMake-hdf5-1.8.16\build`` and named ``HDF5-1.8.16-win32.zip`` or ``HDF5-1.8.16-win64.zip``
+depending on the platform. As with the Python bundles these files should be uploaded to 
 http://cci.lbl.gov/cctbx_dependencies so that bootstrap.py may fetch it during the ``base`` stage
 of the build.
+
 
 LibTiff library
 ================
@@ -398,7 +396,3 @@ extension ``.h, .lib, .dll`` are needed. Copy these over to an empty directory n
 Compress this directory to the name ``libtiff4.0.6xXX.zip``. This file should be uploaded to
 http://cci.lbl.gov/cctbx_dependencies so that bootstrap.py may fetch it during the ``base`` stage
 of the build.
-
-
-
-
