@@ -13,7 +13,7 @@ If slicing you need to have _all of the indices_ ranges i.e.
     for j in range(nz):
       print profile[j:j+1,:,:].as_numpy_array()
 
-This will give you back a 3D array - if you want it to be a 2D slice then you will need to take a reference to this and reshape i.e.
+This will give you back a 3D array with dimensions (1, ny, nx) - if you want it to be a 2D slice then you will need to take a reference to this and reshape i.e.
 
     for j in range(nz):
       slab = profile[j:j+1,:,:]
