@@ -25,7 +25,7 @@ chiltbx | :question::red_circle: | :white_check_mark::red_circle: | :red_circle:
 cma_es | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
 crys3d | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
 dials | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
-dlstbx | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
+dlstbx | :red_circle::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
 dxtbx | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
 fable | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
 gltbx | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
