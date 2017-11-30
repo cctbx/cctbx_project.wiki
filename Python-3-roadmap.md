@@ -2,7 +2,7 @@ _Phenix aims for 2020 (= [Python 2.7 EOL](https://pythonclock.org/))_
 
 _DIALS aiming for end of ~2018ish_
 
-_bootstrap --build-with-python3 flag end 2017/early 2018, as this is the only way to do testing. This will have to include wxPython4_
+_bootstrap --python3 flag end 2017/early 2018, as this is the only way to do testing. This will have to include wxPython4_
 
 ### package migration checklist
 1. all tests pass when configured with ```libtbx.configure --python3warn=fail```
@@ -24,7 +24,7 @@ cctbx | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_cir
 chiltbx | :question::red_circle: | :white_check_mark::red_circle: | :red_circle::red_circle:
 cma_es | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
 crys3d | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
-dials | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
+dials | :question::red_circle: | :red_circle::white_check_mark: | :red_circle::red_circle:
 dlstbx | :red_circle::red_circle: | :white_check_mark::white_check_mark: | :red_circle::red_circle:
 dxtbx | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
 fable | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
