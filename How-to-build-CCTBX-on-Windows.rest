@@ -24,7 +24,15 @@ How to build CCTBX on Windows
 Introduction
 ============
 
-This document describes how to build CCTBX from sources on Windows 7 or more recent versions. 
+This document describes how to build 
+
+.. raw:: html  
+
+  <script type="text/javascript">
+    document.write(qs("name"));
+  </script
+
+CCTBX from sources on Windows 7 or more recent versions. 
 We cover how to build manually as well how to build automatically with BuildBot.
 Given that Windows does not have all the necessary tools for building CCTBX, how to set up
 these tools is covered here in some detail.
