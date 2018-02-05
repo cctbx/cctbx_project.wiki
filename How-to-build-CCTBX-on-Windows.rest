@@ -64,7 +64,7 @@ In addition to the compiler you also need to have the Windows 7 SDK installed wh
 available from https://www.microsoft.com/en-gb/download/details.aspx?id=8279. Having done 
 so you must now select this SDK to be the default or "current" one presented to the compiler by the OS.
 Do this from the GUI tool named Windows SDK configuration tool. There may be older SDKs present
-on your PC and selecting the wrong one can lead to strange compilation errors.
+on your PC and selecting the wrong one can lead to strange compilation errors when building the CCTBX.
 
 OpenSSH tools
 --------------
