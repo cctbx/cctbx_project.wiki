@@ -25,8 +25,9 @@ Necessary prerequisites
 
 To build CCTBX from scratch the following tools are required:
 
- - Python 2.7 (any version)
- - Microsoft Visual C++ 9.0 / Microsoft Visual Studio 2008 
+ - Python 2.7.x (any version)
+ - Visual C++ 9.0 / Visual Studio 2008 
+ - Windows 7 SDK
  - TortoiseSVN with command line tools ( for updating sources )
  - TortoiseGit (optionally)
  - Git ( for updating sources and providing some unix command line tools)
@@ -55,6 +56,15 @@ to compiling. These files live in the folder
 ::
 
   C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin
+
+Windows 7 SDK
+---------------
+
+In addition to the compiler you also need to have the Windows 7 SDK installed which is 
+available from https://www.microsoft.com/en-gb/download/details.aspx?id=8279. Having done 
+so you must now select this SDK to be the default or "current" one presented to the compiler by the OS.
+Do this from the GUI tool named Windows SDK configuration tool. There may be older SDKs present
+on your PC and selecting the wrong one can lead to strange compilation errors.
 
 OpenSSH tools
 --------------
