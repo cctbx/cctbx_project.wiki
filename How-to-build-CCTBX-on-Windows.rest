@@ -37,7 +37,7 @@ To build CCTBX from scratch the following tools are required:
 Visual C++ 9.0
 ---------------
 
-Microsoft Visual Studio 2008 compiler is available for free in the Windows 7 
+Microsoft Visual C++ 9.0 compiler is available for free in the Windows 7 
 SDK from the Microsoft website:
 https://www.microsoft.com/en-gb/download/details.aspx?id=3138&fa43d42b-25b5-4a42-fe9b-1634f450f5ee=True . 
 It should be titled "Microsoft Windows SDK for Windows 7 and .NET Framework 3.5 SP1". 
@@ -60,11 +60,14 @@ to compiling. These files live in the folder
 Windows 7 SDK
 ---------------
 
-In addition to the compiler you also need to have the Windows 7 SDK installed which is 
+Visual C++ 9.0 is also present in the purchased version of Visual Studio 2008. But 
+it may come with an older version of
+the Windows SDK prior to version 7. In that case you would have to install version 7 of the
+Windows SDK
 available from https://www.microsoft.com/en-gb/download/details.aspx?id=8279. Having done 
 so you must now select this SDK to be the default or "current" one presented to the compiler by the OS.
-Do this from the GUI tool named Windows SDK configuration tool. There may be older SDKs present
-on your PC and selecting the wrong one can lead to strange compilation errors when building the CCTBX.
+Do this from the GUI tool named Windows SDK configuration tool. If an older version has been 
+selected to be the current one this can lead to strange compilation errors when building the CCTBX.
 
 OpenSSH tools
 --------------
