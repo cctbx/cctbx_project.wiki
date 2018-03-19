@@ -26,7 +26,7 @@ cma_es | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_ci
 crys3d | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
 dials | :question::red_circle: | :red_circle::white_check_mark: | :red_circle::red_circle:
 dlstbx | :red_circle::red_circle: | :white_check_mark::white_check_mark: | :red_circle::red_circle:
-dxtbx | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
+dxtbx | :question::red_circle: | :red_circle::white_check_mark: | :red_circle::red_circle:
 fable | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
 gltbx | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
 i19 | :question::red_circle: | :white_check_mark::white_check_mark: | :red_circle::red_circle:
@@ -44,4 +44,4 @@ spotfinder | :question::red_circle: | :red_circle::red_circle: | :red_circle::re
 tbxx | :question::red_circle: | :white_check_mark::red_circle: | :red_circle::red_circle:
 ucif | :question::red_circle: | :white_check_mark::red_circle: | :red_circle::red_circle:
 xfel | :question::red_circle: | :red_circle::red_circle: | :red_circle::red_circle:
-xia2 | :question::red_circle: | :red_circle::white_check_mark: | :red_circle::red_circle:
+xia2 | :question::red_circle: | :white_check_mark::white_check_mark: | :red_circle::red_circle:
