@@ -35,7 +35,7 @@ in common ``base\include`` and ``base\lib`` directories.
 Python 2.7
 ============
 
-The first base component bundled is Python 2.7.12 with installed modules such as matplotlib, 
+The first base component bundled is Python 2.7.14 with installed modules such as matplotlib, 
 numpy, biopython, wxPython, etc. Version 2.7.9 is the minimum version that provides tools like
 "pip install" which makes it much easier to enhance python with 3rd party modules from
 https://pypi.python.org.
@@ -43,7 +43,7 @@ https://pypi.python.org.
 Creating the Python bundle
 ---------------------------
 
-The first step is to download and install python2.7.9 (or higher) to your PC. Unfortunately
+Download and install python2.7.14 (or higher) to your PC. Unfortunately
 the Python for Windows installer is too clever for its own good. It will try to overwrite any
 existing Python installation on your PC as well as the registry key that specifies the
 existing installation, ``HKEY_CURRENT_USER\Software\Python\PythonCore\2.7\InstallPath``
@@ -71,28 +71,62 @@ the Python for Windows distributed with CCTBX is:
 
 ::
 
-  Cython==0.22
-  PIL==1.1.7
-  Pillow==2.8.1
-  PyOpenGL==3.1.1a1
+  alabaster==0.7.10
+  apipkg==1.4
+  attrs==17.4.0
+  Babel==2.5.3
+  backports.functools-lru-cache==1.5
+  biopython==1.71
+  certifi==2018.4.16
+  chardet==3.0.4
+  colorama==0.3.9
+  comtypes==1.1.4
+  cycler==0.10.0
+  Cython==0.28.2
+  docutils==0.14
+  execnet==1.5.0
+  freeze==1.0.10
+  funcsigs==1.0.2
+  future==0.16.0
+  h5py==2.7.1
+  idna==2.6
+  imagesize==1.0.0
+  Jinja2==2.10
+  kiwisolver==1.0.1
+  libsvm==3.22
+  MarkupSafe==1.0
+  matplotlib==2.2.2
+  mock==2.0.0
+  more-itertools==4.1.0
+  numpy==1.14.2
+  olefile==0.45.1
+  orderedset==2.0.1
+  packaging==17.1
+  pbr==4.0.2
+  PIL==2.0+dummy
+  Pillow==5.1.0
+  pluggy==0.6.0
+  procrunner==0.3.0
+  psutil==5.4.5
+  py==1.5.3
+  Pygments==2.2.0
+  PyOpenGL==3.1.0
+  pyparsing==2.2.0
   PyRTF==0.45
-  Pygments==2.1.3
-  biopython==1.65
-  comtypes==1.1.1
-  docutils==0.12
-  h5py==2.5.0
-  libsvm==3.20
-  matplotlib==1.4.3
-  numpy==1.9.2
-  psutil==2.2.1
-  py2exe==0.6.9
-  pyparsing==2.0.3
-  python-dateutil==2.4.2
-  pytz==2015.2
-  reportlab==3.1.44
-  scipy==0.15.1
-  six==1.9.0
-  jinja2==2.8
+  pytest==3.5.0
+  python-dateutil==2.7.2
+  pytz==2018.4
+  reportlab==3.4.0
+  requests==2.18.4
+  scikit-learn==0.19.1
+  scipy==1.0.1
+  six==1.11.0
+  snowballstemmer==1.2.1
+  Sphinx==1.7.2
+  sphinxcontrib-websupport==1.0.1
+  tabulate==0.8.2
+  typing==3.6.4
+  urllib3==1.22
 
 These can be added to your Python installation as follows: In a command prompt change 
 directory to the toplevel directory of your python installation and type:
@@ -111,8 +145,8 @@ Now your customised python is ready to be bundled into a zip file. Open Windows 
 locate the folder above your python, right-click on your python folder and select 
 "Send to Compressed (zipped) Folder". This will create a zip file named python.zip 
 which contains everything in your customised python. Depending on the platform you are 
-targetting rename this file to ``python2.7.12_x86_64_plus_relocatable.zip`` or  
-``python2.7.12_x86_32_plus_relocatable.zip``. If you want to use make this zip bundle available
+targetting rename this file to ``python2.7.14x86_64_plus_relocatable.zip`` or  
+``python2.7.14x86_32_plus_relocatable.zip``. If you want to use make this zip bundle available
 to others then upload it to http://cci.lbl.gov/cctbx_dependencies . When a boostrap build is
 started ``bootstrap.py`` will download it during the ``base`` stage and uncompress it in the 
 base subdirectory of your build location. 
