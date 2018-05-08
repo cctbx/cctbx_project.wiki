@@ -163,7 +163,7 @@ to just above the python directory. Then execute the command:
 
 which creates the zip file, python2.7.15_x86_64_plus_relocatable.zip with the python folder.
 If you want to use make this zip bundle available
-to others upload it to http://cci.lbl.gov/cctbx_dependencies and edit the ``WIN64PYTHON_PKG`` variable in ``cctbx_project\libtbx\auto_build\package_defs.py accordingly``. When a boostrap build is
+to others upload it to http://cci.lbl.gov/cctbx_dependencies and edit the ``WIN64PYTHON_PKG`` variable in ``cctbx_project\libtbx\auto_build\package_defs.py`` accordingly. When a boostrap build is
 started ``bootstrap.py`` will download it during the ``base`` stage and uncompress it in the 
 base subdirectory of your build location. 
 
