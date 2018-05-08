@@ -35,7 +35,7 @@ in common ``base\include`` and ``base\lib`` directories.
 Python 2.7
 ============
 
-The first base component bundled is Python 2.7.14 with installed modules such as matplotlib, 
+The first base component bundled is Python 2.7.15 with installed modules such as matplotlib, 
 numpy, biopython, wxPython, etc. Version 2.7.9 is the minimum version that provides tools like
 "pip install" which makes it much easier to enhance python with 3rd party modules from
 https://pypi.python.org.
@@ -43,7 +43,7 @@ https://pypi.python.org.
 Creating the Python bundle
 ---------------------------
 
-Download and install python2.7.14 (or higher) to your PC. Unfortunately
+Download and install python2.7.15 to your PC. Unfortunately
 the Python for Windows installer is too clever for its own good. It will try to overwrite any
 existing Python installation on your PC as well as the registry key that specifies the
 existing installation, ``HKEY_CURRENT_USER\Software\Python\PythonCore\2.7\InstallPath``
@@ -133,21 +133,36 @@ directory to the toplevel directory of your python installation and type:
 
 ::
 
-  python -m pip install moduleXYZ
+  python -m pip install alabaster==0.7.10 apipkg==1.4 attrs==17.4.0 Babel==2.5.3 backports.functools-lru-cache==1.5 biopython==1.71 certifi==2018.4.16 chardet==3.0.4 colorama==0.3.9 comtypes==1.1.4 cycler==0.10.0 Cython==0.28.2 docutils==0.14 execnet==1.5.0 freeze==1.0.10 funcsigs==1.0.2 future==0.16.0 h5py==2.7.1 idna==2.6 imagesize==1.0.0 Jinja2==2.10 kiwisolver==1.0.1 MarkupSafe==1.0 matplotlib==2.0.0 mock==2.0.0 more-itertools==4.1.0 numpy==1.14.2 olefile==0.45.1 orderedset==2.0.1 packaging==17.1 pbr==4.0.2 Pillow==5.1.0 pluggy==0.6.0 procrunner==0.6.1 psutil==5.4.5 py==1.5.3 Pygments==2.2.0 PyOpenGL==3.1.0 pyparsing==2.2.0 pytest==3.5.0 python-dateutil==2.7.2 pytz==2018.4 reportlab==3.4.0 requests==2.18.4 scikit-learn==0.19.1 scipy==1.0.1 six==1.11.0 snowballstemmer==1.2.1 Sphinx==1.7.2 sphinxcontrib-websupport==1.0.1 tabulate==0.8.2 typing==3.6.4 urllib3==1.22
 
-where "moduleXYZ" is one of the above. Modules not found through the online database of python 
-modules or those which have not been compiled with Visual C++ 2008 may be found on
+In the above command line we the modules PIL-2.0+dummy-py2.py3-none-any.whl, PyRTF-0.45-py2-none-any.whl, libsvm-3.22-cp27-cp27m-win_amd64.whl have been omitted as they do not exists on pypi.python.org. Get them from
 `Christoph Gohlke's site <http://www.lfd.uci.edu/~gohlke/pythonlibs/>`__. Make sure that the
 python version and compiler version of the modules matches 2.7 and Visual Studio 2008 
-respectively.
+respectively. Then install them likewise as:
 
-Now your customised python is ready to be bundled into a zip file. Open Windows Explorer, 
-locate the folder above your python, right-click on your python folder and select 
-"Send to Compressed (zipped) Folder". This will create a zip file named python.zip 
-which contains everything in your customised python. Depending on the platform you are 
-targetting rename this file to ``python2.7.14x86_64_plus_relocatable.zip`` or  
-``python2.7.14x86_32_plus_relocatable.zip``. If you want to use make this zip bundle available
-to others then upload it to http://cci.lbl.gov/cctbx_dependencies . When a boostrap build is
+::
+
+  python -m pip install ..\3rdPartyModules\PIL-2.0+dummy-py2.py3-none-any.whl
+  python -m pip install ..\3rdPartyModules\PyRTF-0.45-py2-none-any.whl
+  python -m pip install ..\3rdPartyModules\libsvm-3.22-cp27-cp27m-win_amd64.whl
+
+
+Having added all these modules to your python we now delete all .pyc files to reduce file
+size of the of the compressed bundle. Do this from a command prompt like:
+
+::
+
+  del /S /Q *.pyc
+
+Now your customised python is ready to be bundled into a zip file. From a command prompt change directory
+to just above the python directory. Then execute the command:
+
+::
+  powershell Compress-Archive -Path Python -DestinationPath Python2.7.15_x86_64_plus_relocatable.zip
+
+which creates the zip file, python2.7.15_x86_64_plus_relocatable.zip with the python folder.
+If you want to use make this zip bundle available
+to others upload it to http://cci.lbl.gov/cctbx_dependencies and edit the WIN64PYTHON_PKG variable in cctbx_project\libtbx\auto_build\package_defs.py accordingly. When a boostrap build is
 started ``bootstrap.py`` will download it during the ``base`` stage and uncompress it in the 
 base subdirectory of your build location. 
 
