@@ -162,9 +162,13 @@ to just above the python directory. Then execute the command:
   powershell Compress-Archive -Path Python -DestinationPath Python2.7.15_x86_64_plus_relocatable.zip 
 
 which creates the zip file, python2.7.15_x86_64_plus_relocatable.zip with the python folder.
-If you want to use make this zip bundle available
-to others upload it to http://cci.lbl.gov/cctbx_dependencies and edit the ``WIN64PYTHON_PKG`` variable in ``cctbx_project\libtbx\auto_build\package_defs.py`` accordingly. When a boostrap build is
-started ``bootstrap.py`` will download it during the ``base`` stage and uncompress it in the 
+
+
+Uploading bundle for general use
+---------------------------------
+
+If you are a CCTBX developer and want to make this zip bundle available
+to other developers doing bootstrap builds you should ask for it to be uploaded to http://cci.lbl.gov/cctbx_dependencies. Edit the ``WIN64PYTHON_PKG`` variable in ``cctbx_project\libtbx\auto_build\package_defs.py`` accordingly. When a boostrap build is started ``bootstrap.py`` will download it during the ``base`` stage and uncompress it in the 
 base subdirectory of your build location. 
 
 
