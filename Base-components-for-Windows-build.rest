@@ -95,7 +95,7 @@ the Python for Windows distributed with CCTBX is:
   kiwisolver==1.0.1
   libsvm==3.22
   MarkupSafe==1.0
-  matplotlib==2.2.2
+  matplotlib==2.0.0
   mock==2.0.0
   more-itertools==4.1.0
   numpy==1.14.2
@@ -106,7 +106,7 @@ the Python for Windows distributed with CCTBX is:
   PIL==2.0+dummy
   Pillow==5.1.0
   pluggy==0.6.0
-  procrunner==0.3.0
+  procrunner==0.6.1
   psutil==5.4.5
   py==1.5.3
   Pygments==2.2.0
