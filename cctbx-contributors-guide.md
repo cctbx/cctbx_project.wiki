@@ -16,3 +16,5 @@ Expectations for developers
 * We will respond to contributions, at least with "I don't have time to review this right now".
 * We can deny pull requests, but if we do so, we should do so with constructive feedback, following consistent rules.
 * The build meeting team will review tickets and pull requests to ensure regular feedback.
+
+See [[cctbx-Developer-Guidance]]  for more details.
