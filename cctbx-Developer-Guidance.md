@@ -179,3 +179,5 @@ if(__name__ == "__main__"):
   * Output actual values in a failed assert statement:
 
 ```assert a>b, "%f > %f assertion failed" % (a,b)```
+
+  * Slow tests.  Slow tests may be marked as such by adding them to a list named tst_list_slow in the run_tests.py file.  These tests will not be ran by default, but can be run by adding the flag slow_tests=True to libtbx.run_tests_parallel.  Slow tests should only be added with good reason, such as if 1) they are designed to test large problems that will always run slowly, such as constructing and inverting large matrices or 2) they are designed to reproduce results from a publication.
