@@ -165,7 +165,9 @@ the highest priority.
     * Avoid using `libtbx.easy_run.fully_buffered` because it hides the output and the traceback. Use `libtbx.easy_run.call` instead. Print the command that is about to run to standard output.
 
 ```
-from __future__ import division from libtbx.utils import format_cpu_times from libtbx.test_utils import approx_equal
+from __future__ import division
+from libtbx.utils import format_cpu_times
+from libtbx.test_utils import approx_equal
 def exercise():
   """ Make sure 2*2 is 4. """
   x=2.
@@ -173,7 +175,9 @@ def exercise():
   assert approx_equal(result, 4.)
 
 if(__name__ == "__main__"):
-  exercise() print format_cpu_times() print "OK"
+  exercise()
+  print format_cpu_times()
+  print "OK"
 ```
 
   * Output actual values in a failed assert statement:
